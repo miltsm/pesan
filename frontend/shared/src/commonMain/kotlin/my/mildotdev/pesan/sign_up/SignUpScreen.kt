@@ -35,10 +35,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
 import pesan.frontend.shared.generated.resources.Res
 import pesan.frontend.shared.generated.resources.alt_sign_up
 import pesan.frontend.shared.generated.resources.baseline_arrow_back_24
@@ -53,8 +53,12 @@ import pesan.frontend.shared.generated.resources.why_passkey
 object SignUp
 
 @Composable
-fun SignUpScreen(modifier: Modifier, navigateBack: () -> Unit, vm: SignUpViewModel = viewModel()) {
-    val uiState by vm.uiState.collectAsStateWithLifecycle()
+fun SignUpScreen(
+    modifier: Modifier,
+    navigateBack: () -> Unit,
+    vm: SignUpViewModel = koinViewModel()
+) {
+    val uiState by vm.onboardPayload.collectAsStateWithLifecycle()
     Scaffold(
         topBar = {
             LargeTopAppBar(title = {

@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.composeCompiler)
     id("org.jetbrains.kotlinx.rpc.plugin") version "0.11.0-grpc-190"
     kotlin("plugin.serialization")
-
+    alias(libs.plugins.koin.compiler)
 }
 
 kotlin {
@@ -55,6 +55,11 @@ kotlin {
             implementation("org.jetbrains.kotlinx:kotlinx-rpc-grpc-client:0.11.0-grpc-190")
             implementation(libs.navigation.compose)
             implementation(libs.kotlinx.serialization.json)
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
+            implementation(libs.koin.compose.viewmodel.navigation)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

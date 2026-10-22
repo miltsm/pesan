@@ -4,6 +4,8 @@ import kotlinx.io.bytestring.ByteString
 
 interface Platform {
     val name: String
+    val appVersion: String
+    val type: device.v1.Platform
 }
 
 interface StoreManager {

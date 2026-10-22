@@ -5,6 +5,13 @@ import kotlinx.io.bytestring.ByteString
 
 class AndroidPlatform : Platform {
     override val name: String = "Android ${Build.VERSION.SDK_INT}"
+
+    // TODO: get from BuildConfig
+    override val appVersion: String
+        get() = "0.0.1"
+
+    override val type: device.v1.Platform
+        get() = device.v1.Platform.android
 }
 
 class AndroidStoreManager: StoreManager {

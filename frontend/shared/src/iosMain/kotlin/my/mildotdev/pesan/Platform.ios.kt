@@ -43,6 +43,13 @@ import platform.UIKit.UIDevice
 
 class IOSPlatform: Platform {
     override val name: String = UIDevice.currentDevice.systemName() + " " + UIDevice.currentDevice.systemVersion
+
+    // TODO: get from plist
+    override val appVersion: String
+        get() = "0.0.1"
+
+    override val type: device.v1.Platform
+        get() = device.v1.Platform.ios
 }
 
 class IOSStoreManager: StoreManager {
